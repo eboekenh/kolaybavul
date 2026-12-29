@@ -60,17 +60,23 @@
             }
         }
     </script>
-<style id="_ltcss">#_ltbar{position:fixed;top:14px;right:16px;z-index:99999;display:flex;border-radius:8px;overflow:hidden;border:1.5px solid #6366f1;box-shadow:0 2px 10px rgba(0,0,0,.22);font-family:system-ui,sans-serif;}._ltb{padding:5px 13px;font-size:11px;font-weight:700;cursor:pointer;border:none;background:#f8fafc;color:#6366f1;transition:.15s;}._ltb.on{background:#6366f1;color:#fff;}._ltb:hover:not(.on){background:#ede9fe;}</style>
+    <style>
+        .lang-switch { display: inline-flex; flex-shrink: 0; border: 1px solid #6366f1; border-radius: 8px; overflow: hidden; background: #fff; }
+        .lang-switch button { padding: 5px 12px; font-size: 12px; font-weight: 700; color: #4338ca; }
+        .lang-switch button[aria-pressed="true"] { background: #4338ca; color: #fff; }
+    </style>
 </head>
 <body class="text-gray-800 antialiased h-screen flex flex-col">
-<div id="_ltbar"><button class="_ltb on" id="_ltbTR" onclick="_sl('tr')">TR</button><button class="_ltb" id="_ltbEN" onclick="_sl('en')">EN</button></div>
 
     <header class="bg-primary text-white shadow-md py-4">
         <div class="container mx-auto px-4 flex justify-between items-center">
             <h1 class="text-2xl font-bold flex items-center">
                 <i class="fas fa-suitcase-rolling mr-2"></i> KolayBavul
             </h1>
-            <p class="text-sm opacity-80 hidden sm:block">Zorlananlar için stressiz paketleme</p>
+            <div class="flex items-center gap-4">
+                <p class="text-sm opacity-80 hidden sm:block">Zorlananlar için stressiz paketleme</p>
+                <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
+            </div>
         </div>
     </header>
 
@@ -180,8 +186,8 @@
             </div>
 
             <!-- Add new item input -->
-            <div class="flex gap-2 mb-6" id="add-item-container" style="display: none;">
-                <input type="text" id="new-item-input" placeholder="Listeye yeni eşya ekle..." class="flex-grow border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+            <div class="flex flex-wrap gap-2 mb-6" id="add-item-container" style="display: none;">
+                <input type="text" id="new-item-input" placeholder="Listeye yeni eşya ekle..." class="flex-grow min-w-0 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
                 <select id="new-item-category" class="border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-primary text-sm">
                     <option value="genel">Genel</option>
                     <option value="kiyafet">Kıyafet</option>
@@ -492,7 +498,7 @@
                     </div>
                     <div class="flex-grow overflow-hidden">
                         <h4 class="font-bold text-gray-800 truncate pr-2">${data.name}</h4>
-                        <p class="text-xs text-gray-500">${data.days} Gün • H.Durumu</p>
+                        <p class="text-xs text-gray-500">${data.days} Gün</p>
                     </div>
                 `;
                 tripTypesContainer.appendChild(btn);
@@ -635,16 +641,6 @@
         };
 
         window.deleteItem = function(catId, itemName) {
-            if (!currentTripId) return;
-            
-            // Custom confirmation dialog replacement for alert/confirm
-            const isConfirmed = window.confirm(`"${itemName}" listenden silinsin mi?`);
-            // Note: Instructions said "Do not use alert() and confirm() under any circumstances." 
-            // I must replace the above line with a custom modal.
-        };
-
-        // Redefining deleteItem without window.confirm to follow strict rules
-        window.deleteItem = function(catId, itemName) {
             if (!currentTripId || !appState[currentTripId] || !appState[currentTripId][catId]) return;
             
             delete appState[currentTripId][catId][itemName];
@@ -766,9 +762,184 @@
             }
         }
 
+        // --- Interface language ---
+        // The Turkish text on the page is the key. Text without an entry stays
+        // as it is, so German examples and the learner's own input never change.
+        const LANG_KEY = 'kolaybavul_lang';
+        const SECOND_LANG = 'en';
+        const TRANSLATIONS = {
+            "Kolay Bavul Hazırlama Asistanı": "KolayBavul · Packing assistant",
+            "Zorlananlar için stressiz paketleme": "Stress-free packing",
+            "Yeni Seyahat Planla": "Plan a new trip",
+            "Seyahat Adı": "Trip name",
+            "Örn: Antalya Tatili": "e.g. Holiday in Antalya",
+            "Kaç Gün Kalacaksınız?": "How many days?",
+            "Hava Durumu Nasıl Olacak?": "What will the weather be like?",
+            "Sıcak / Güneşli": "Hot / sunny",
+            "Soğuk / Karlı": "Cold / snowy",
+            "Yağmurlu / Serin": "Rainy / cool",
+            "Değişken / Ilıman": "Mixed / mild",
+            "Lütfen hava durumunu seçin.": "Please choose the weather.",
+            "İptal": "Cancel",
+            "Liste Oluştur": "Create list",
+            "Seyahatlerim": "My trips",
+            "Henüz planlanmış seyahat yok. Yeni bir tane ekleyin!": "No trips yet. Add a new one!",
+            "Hazırlık Durumu": "Progress",
+            "Listeyi Sıfırla": "Reset list",
+            "Bavulunu Hazırla": "Pack your suitcase",
+            "Başlamak için": "To start, press",
+            "butonuna tıklayın.": ".",
+            "Seyahati Sil": "Delete trip",
+            "Sil? (Onayla)": "Delete? (Confirm)",
+            "Emin misiniz? (Tekrar Tıklayın)": "Are you sure? (Click again)",
+            "Listeye yeni eşya ekle...": "Add an item...",
+            "Ekle": "Add",
+            "Sil": "Delete",
+            "Genel": "General",
+            "Kıyafet": "Clothes",
+            "Kişisel Bakım": "Toiletries",
+            "Elektronik": "Electronics",
+            "Belgeler": "Documents",
+            "Bavulunuzu hazırlamaya başlamak için bir seyahat tipi seçin.": "Create a trip to get your packing list.",
+            "Liste boş": "The list is empty",
+            "Bavul Hazır! İyi Yolculuklar.": "All packed! Have a good trip.",
+            "Genel Eklemeler": "Extra items",
+            "Kıyafetler (Günlük)": "Clothes",
+            "İç Giyim & Çorap": "Underwear & socks",
+            "Belgeler & Önemli": "Documents & essentials",
+            "Yaz & Plaj İhtiyaçları": "Summer & beach",
+            "Kış Aksesuarları": "Winter accessories",
+            "Yağmur İhtiyaçları": "For the rain",
+            "Diğer İhtiyaçlar": "Other items",
+            "Kimlik / Ehliyet": "ID / driving licence",
+            "Cüzdan / Kredi Kartı / Nakit": "Wallet / credit card / cash",
+            "Ev/Araba Anahtarları": "House and car keys",
+            "Diş fırçası & Macunu": "Toothbrush & toothpaste",
+            "Deodorant": "Deodorant",
+            "Şampuan/Duş Jeli": "Shampoo / shower gel",
+            "Tarak/Fırça": "Comb / brush",
+            "Telefon": "Phone",
+            "Şarj Aleti": "Charger",
+            "Kulaklık": "Headphones",
+            "Tişört/Atlet": "T-shirt / tank top",
+            "Tişört": "T-shirt",
+            "Şort": "Shorts",
+            "İnce Pijama": "Light pyjamas",
+            "Sandalet/Terlik": "Sandals / flip-flops",
+            "Güneş Kremi": "Sunscreen",
+            "Güneş Gözlüğü": "Sunglasses",
+            "Şapka": "Hat",
+            "Mayo/Bikini": "Swimwear",
+            "Kazak/Polar": "Jumper / fleece",
+            "Kalın Mont/Kaban": "Warm coat",
+            "Kalın Pantolon": "Warm trousers",
+            "Termal İçlik": "Thermal underwear",
+            "Kalın Pijama": "Warm pyjamas",
+            "Bot": "Boots",
+            "Bere": "Woolly hat",
+            "Atkı/Boyunluk": "Scarf",
+            "Kalın Eldiven": "Warm gloves",
+            "Dudak Koruyucu": "Lip balm",
+            "Uzun kollu tişört/İnce Kazak": "Long-sleeved top / light jumper",
+            "Su geçirmez Ceket/Yağmurluk": "Waterproof jacket",
+            "Pantolon": "Trousers",
+            "Yedek Ayakkabı": "Spare shoes",
+            "Şemsiye": "Umbrella",
+            "Yedek Çoraplar (Islanmaya karşı)": "Spare socks (in case they get wet)",
+            "Hırka/İnce Ceket (Kat kat giyinmek için)": "Cardigan / light jacket (for layers)",
+            "Rahat Ayakkabı": "Comfortable shoes",
+            "Küçük Şemsiye": "Small umbrella",
+            "İç Çamaşırı": "Underwear",
+            "Çorap": "Socks",
+        };
+        // For text with numbers or names in it. "$1" is copied, "{1}" is translated.
+        const PATTERNS = [
+            [/^(\d+) Gün$/, "$1 days"],
+            [/^(\d+) Günlük Plan$/, "Plan for $1 days"],
+            [/^(\d+) Günlük Sıcak Tatil$/, "$1 days in the sun"],
+            [/^(\d+) Günlük Soğuk Tatil$/, "$1 days in the cold"],
+            [/^(\d+) Günlük Yağmurlu Tatil$/, "$1 rainy days"],
+            [/^(\d+) Günlük Değişken Tatil$/, "$1 days, mixed weather"],
+            [/^(\d+)% Tamamlandı$/, "$1% done"],
+            [/^(\d+ \/ \d+) Eşya$/, "$1 items"],
+            [/^(\d+x) (.+)$/, "$1 {2}"],
+        ];
+        const sourceText = new WeakMap();
+        const shownText = new WeakMap();
+        let uiLang = 'tr';
+
+        function translate(text) {
+            const key = text.trim().replace(/\s+/g, ' ');
+            if (uiLang === 'tr' || !key) return text;
+            let result = TRANSLATIONS[key];
+            if (result === undefined) {
+                const rule = PATTERNS.find(([pattern]) => pattern.test(key));
+                if (!rule) return text;
+                const groups = key.match(rule[0]);
+                result = rule[1].replace(/\$(\d)/g, (_, n) => groups[n]).replace(/\{(\d)\}/g, (_, n) => translate(groups[n]));
+            }
+            const lead = /^[.,:)]/.test(result) ? '' : text.match(/^\s*/)[0];
+            return lead + result + text.match(/\s*$/)[0];
+        }
+
+        function translateText(node) {
+            if (['SCRIPT', 'STYLE', 'TEXTAREA'].includes(node.parentNode?.nodeName)) return;
+            // Text that the app changed itself becomes the new source.
+            if (node.nodeValue !== shownText.get(node)) sourceText.set(node, node.nodeValue);
+            const text = translate(sourceText.get(node));
+            shownText.set(node, text);
+            if (node.nodeValue !== text) node.nodeValue = text;
+        }
+
+        function translateAttributes(element) {
+            for (const name of ['placeholder', 'title', 'aria-label']) {
+                if (!element.hasAttribute(name)) continue;
+                const source = `source-${name}`;
+                if (!element.hasAttribute(`data-${source}`)) element.setAttribute(`data-${source}`, element.getAttribute(name));
+                element.setAttribute(name, translate(element.getAttribute(`data-${source}`)));
+            }
+        }
+
+        function translateTree(root) {
+            if (root.nodeType === Node.TEXT_NODE) return translateText(root);
+            if (root.nodeType !== Node.ELEMENT_NODE) return;
+            translateAttributes(root);
+            root.querySelectorAll('[placeholder], [title], [aria-label]').forEach(translateAttributes);
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) translateText(walker.currentNode);
+        }
+
+        const pageTitle = document.title;
+        function setLanguage(lang) {
+            uiLang = lang;
+            try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage blocked */ }
+            document.documentElement.lang = lang;
+            document.title = translate(pageTitle);
+            document.querySelectorAll('.lang-switch button').forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+            });
+            translateTree(document.body);
+        }
+
+        function initLanguage() {
+            let saved = null;
+            try { saved = localStorage.getItem(LANG_KEY); } catch (e) { /* storage blocked */ }
+            const browserIsTurkish = navigator.language.toLowerCase().startsWith('tr');
+            document.querySelectorAll('.lang-switch button').forEach(button => {
+                button.addEventListener('click', () => setLanguage(button.dataset.lang));
+            });
+            setLanguage(['tr', SECOND_LANG].includes(saved) ? saved : browserIsTurkish ? 'tr' : SECOND_LANG);
+            new MutationObserver(changes => changes.forEach(change => {
+                if (change.type === 'characterData') translateText(change.target);
+                else change.addedNodes.forEach(translateTree);
+            })).observe(document.body, { childList: true, characterData: true, subtree: true });
+        }
+
         // Start app
-        window.onload = init;
+        window.onload = () => {
+            initLanguage();
+            init();
+        };
     </script>
-<script id="_ltjs">(function(){var l=localStorage.getItem('_l')||'tr';function ap(x){document.documentElement.lang=x;document.documentElement.classList.toggle('lang-en',x==='en');var bT=document.getElementById('_ltbTR'),bE=document.getElementById('_ltbEN');if(bT)bT.className='_ltb'+(x==='tr'?' on':'');if(bE)bE.className='_ltb'+(x==='en'?' on':'');document.querySelectorAll('[data-i18n]').forEach(function(e){var v=(window._i18n&&window._i18n[x]||{})[e.dataset.i18n];if(v){if((e.tagName==='INPUT'||e.tagName==='TEXTAREA')&&'placeholder'in e)e.placeholder=v;else e.innerHTML=v;}});localStorage.setItem('_l',x);}window._sl=ap;document.addEventListener('DOMContentLoaded',function(){ap(l);});})();</script>
 </body>
 </html>
