@@ -75,7 +75,7 @@
             </h1>
             <div class="flex items-center gap-4">
                 <p class="text-sm opacity-80 hidden sm:block">Zorlananlar için stressiz paketleme</p>
-                <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
+                <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button></div>
             </div>
         </div>
     </header>
@@ -766,114 +766,216 @@
         // The Turkish text on the page is the key. Text without an entry stays
         // as it is, so German examples and the learner's own input never change.
         const LANG_KEY = 'kolaybavul_lang';
-        const SECOND_LANG = 'en';
+        const BASE_LANG = 'tr';
         const TRANSLATIONS = {
-            "Kolay Bavul Hazırlama Asistanı": "KolayBavul · Packing assistant",
-            "Zorlananlar için stressiz paketleme": "Stress-free packing",
-            "Yeni Seyahat Planla": "Plan a new trip",
-            "Seyahat Adı": "Trip name",
-            "Örn: Antalya Tatili": "e.g. Holiday in Antalya",
-            "Kaç Gün Kalacaksınız?": "How many days?",
-            "Hava Durumu Nasıl Olacak?": "What will the weather be like?",
-            "Sıcak / Güneşli": "Hot / sunny",
-            "Soğuk / Karlı": "Cold / snowy",
-            "Yağmurlu / Serin": "Rainy / cool",
-            "Değişken / Ilıman": "Mixed / mild",
-            "Lütfen hava durumunu seçin.": "Please choose the weather.",
-            "İptal": "Cancel",
-            "Liste Oluştur": "Create list",
-            "Seyahatlerim": "My trips",
-            "Henüz planlanmış seyahat yok. Yeni bir tane ekleyin!": "No trips yet. Add a new one!",
-            "Hazırlık Durumu": "Progress",
-            "Listeyi Sıfırla": "Reset list",
-            "Bavulunu Hazırla": "Pack your suitcase",
-            "Başlamak için": "To start, press",
-            "butonuna tıklayın.": ".",
-            "Seyahati Sil": "Delete trip",
-            "Sil? (Onayla)": "Delete? (Confirm)",
-            "Emin misiniz? (Tekrar Tıklayın)": "Are you sure? (Click again)",
-            "Listeye yeni eşya ekle...": "Add an item...",
-            "Ekle": "Add",
-            "Sil": "Delete",
-            "Genel": "General",
-            "Kıyafet": "Clothes",
-            "Kişisel Bakım": "Toiletries",
-            "Elektronik": "Electronics",
-            "Belgeler": "Documents",
-            "Bavulunuzu hazırlamaya başlamak için bir seyahat tipi seçin.": "Create a trip to get your packing list.",
-            "Liste boş": "The list is empty",
-            "Bavul Hazır! İyi Yolculuklar.": "All packed! Have a good trip.",
-            "Genel Eklemeler": "Extra items",
-            "Kıyafetler (Günlük)": "Clothes",
-            "İç Giyim & Çorap": "Underwear & socks",
-            "Belgeler & Önemli": "Documents & essentials",
-            "Yaz & Plaj İhtiyaçları": "Summer & beach",
-            "Kış Aksesuarları": "Winter accessories",
-            "Yağmur İhtiyaçları": "For the rain",
-            "Diğer İhtiyaçlar": "Other items",
-            "Kimlik / Ehliyet": "ID / driving licence",
-            "Cüzdan / Kredi Kartı / Nakit": "Wallet / credit card / cash",
-            "Ev/Araba Anahtarları": "House and car keys",
-            "Diş fırçası & Macunu": "Toothbrush & toothpaste",
-            "Deodorant": "Deodorant",
-            "Şampuan/Duş Jeli": "Shampoo / shower gel",
-            "Tarak/Fırça": "Comb / brush",
-            "Telefon": "Phone",
-            "Şarj Aleti": "Charger",
-            "Kulaklık": "Headphones",
-            "Tişört/Atlet": "T-shirt / tank top",
-            "Tişört": "T-shirt",
-            "Şort": "Shorts",
-            "İnce Pijama": "Light pyjamas",
-            "Sandalet/Terlik": "Sandals / flip-flops",
-            "Güneş Kremi": "Sunscreen",
-            "Güneş Gözlüğü": "Sunglasses",
-            "Şapka": "Hat",
-            "Mayo/Bikini": "Swimwear",
-            "Kazak/Polar": "Jumper / fleece",
-            "Kalın Mont/Kaban": "Warm coat",
-            "Kalın Pantolon": "Warm trousers",
-            "Termal İçlik": "Thermal underwear",
-            "Kalın Pijama": "Warm pyjamas",
-            "Bot": "Boots",
-            "Bere": "Woolly hat",
-            "Atkı/Boyunluk": "Scarf",
-            "Kalın Eldiven": "Warm gloves",
-            "Dudak Koruyucu": "Lip balm",
-            "Uzun kollu tişört/İnce Kazak": "Long-sleeved top / light jumper",
-            "Su geçirmez Ceket/Yağmurluk": "Waterproof jacket",
-            "Pantolon": "Trousers",
-            "Yedek Ayakkabı": "Spare shoes",
-            "Şemsiye": "Umbrella",
-            "Yedek Çoraplar (Islanmaya karşı)": "Spare socks (in case they get wet)",
-            "Hırka/İnce Ceket (Kat kat giyinmek için)": "Cardigan / light jacket (for layers)",
-            "Rahat Ayakkabı": "Comfortable shoes",
-            "Küçük Şemsiye": "Small umbrella",
-            "İç Çamaşırı": "Underwear",
-            "Çorap": "Socks",
+            en: {
+                "Kolay Bavul Hazırlama Asistanı": "KolayBavul · Packing assistant",
+                "Zorlananlar için stressiz paketleme": "Stress-free packing",
+                "Yeni Seyahat Planla": "Plan a new trip",
+                "Seyahat Adı": "Trip name",
+                "Örn: Antalya Tatili": "e.g. Holiday in Antalya",
+                "Kaç Gün Kalacaksınız?": "How many days?",
+                "Hava Durumu Nasıl Olacak?": "What will the weather be like?",
+                "Sıcak / Güneşli": "Hot / sunny",
+                "Soğuk / Karlı": "Cold / snowy",
+                "Yağmurlu / Serin": "Rainy / cool",
+                "Değişken / Ilıman": "Mixed / mild",
+                "Lütfen hava durumunu seçin.": "Please choose the weather.",
+                "İptal": "Cancel",
+                "Liste Oluştur": "Create list",
+                "Seyahatlerim": "My trips",
+                "Henüz planlanmış seyahat yok. Yeni bir tane ekleyin!": "No trips yet. Add a new one!",
+                "Hazırlık Durumu": "Progress",
+                "Listeyi Sıfırla": "Reset list",
+                "Bavulunu Hazırla": "Pack your suitcase",
+                "Başlamak için": "To start, press",
+                "butonuna tıklayın.": ".",
+                "Seyahati Sil": "Delete trip",
+                "Sil? (Onayla)": "Delete? (Confirm)",
+                "Emin misiniz? (Tekrar Tıklayın)": "Are you sure? (Click again)",
+                "Listeye yeni eşya ekle...": "Add an item...",
+                "Ekle": "Add",
+                "Sil": "Delete",
+                "Genel": "General",
+                "Kıyafet": "Clothes",
+                "Kişisel Bakım": "Toiletries",
+                "Elektronik": "Electronics",
+                "Belgeler": "Documents",
+                "Bavulunuzu hazırlamaya başlamak için bir seyahat tipi seçin.": "Create a trip to get your packing list.",
+                "Liste boş": "The list is empty",
+                "Bavul Hazır! İyi Yolculuklar.": "All packed! Have a good trip.",
+                "Genel Eklemeler": "Extra items",
+                "Kıyafetler (Günlük)": "Clothes",
+                "İç Giyim & Çorap": "Underwear & socks",
+                "Belgeler & Önemli": "Documents & essentials",
+                "Yaz & Plaj İhtiyaçları": "Summer & beach",
+                "Kış Aksesuarları": "Winter accessories",
+                "Yağmur İhtiyaçları": "For the rain",
+                "Diğer İhtiyaçlar": "Other items",
+                "Kimlik / Ehliyet": "ID / driving licence",
+                "Cüzdan / Kredi Kartı / Nakit": "Wallet / credit card / cash",
+                "Ev/Araba Anahtarları": "House and car keys",
+                "Diş fırçası & Macunu": "Toothbrush & toothpaste",
+                "Deodorant": "Deodorant",
+                "Şampuan/Duş Jeli": "Shampoo / shower gel",
+                "Tarak/Fırça": "Comb / brush",
+                "Telefon": "Phone",
+                "Şarj Aleti": "Charger",
+                "Kulaklık": "Headphones",
+                "Tişört/Atlet": "T-shirt / tank top",
+                "Tişört": "T-shirt",
+                "Şort": "Shorts",
+                "İnce Pijama": "Light pyjamas",
+                "Sandalet/Terlik": "Sandals / flip-flops",
+                "Güneş Kremi": "Sunscreen",
+                "Güneş Gözlüğü": "Sunglasses",
+                "Şapka": "Hat",
+                "Mayo/Bikini": "Swimwear",
+                "Kazak/Polar": "Jumper / fleece",
+                "Kalın Mont/Kaban": "Warm coat",
+                "Kalın Pantolon": "Warm trousers",
+                "Termal İçlik": "Thermal underwear",
+                "Kalın Pijama": "Warm pyjamas",
+                "Bot": "Boots",
+                "Bere": "Woolly hat",
+                "Atkı/Boyunluk": "Scarf",
+                "Kalın Eldiven": "Warm gloves",
+                "Dudak Koruyucu": "Lip balm",
+                "Uzun kollu tişört/İnce Kazak": "Long-sleeved top / light jumper",
+                "Su geçirmez Ceket/Yağmurluk": "Waterproof jacket",
+                "Pantolon": "Trousers",
+                "Yedek Ayakkabı": "Spare shoes",
+                "Şemsiye": "Umbrella",
+                "Yedek Çoraplar (Islanmaya karşı)": "Spare socks (in case they get wet)",
+                "Hırka/İnce Ceket (Kat kat giyinmek için)": "Cardigan / light jacket (for layers)",
+                "Rahat Ayakkabı": "Comfortable shoes",
+                "Küçük Şemsiye": "Small umbrella",
+                "İç Çamaşırı": "Underwear",
+                "Çorap": "Socks",
+            },
+            de: {
+                "Kolay Bavul Hazırlama Asistanı": "KolayBavul · Packassistent",
+                "Zorlananlar için stressiz paketleme": "Koffer packen ohne Stress",
+                "Yeni Seyahat Planla": "Neue Reise planen",
+                "Seyahat Adı": "Name der Reise",
+                "Örn: Antalya Tatili": "z. B. Urlaub in Antalya",
+                "Kaç Gün Kalacaksınız?": "Wie viele Tage?",
+                "Hava Durumu Nasıl Olacak?": "Wie wird das Wetter?",
+                "Sıcak / Güneşli": "Heiß / sonnig",
+                "Soğuk / Karlı": "Kalt / Schnee",
+                "Yağmurlu / Serin": "Regen / kühl",
+                "Değişken / Ilıman": "Wechselhaft / mild",
+                "Lütfen hava durumunu seçin.": "Bitte wähle das Wetter aus.",
+                "İptal": "Abbrechen",
+                "Liste Oluştur": "Liste erstellen",
+                "Seyahatlerim": "Meine Reisen",
+                "Henüz planlanmış seyahat yok. Yeni bir tane ekleyin!": "Noch keine Reise geplant. Leg eine neue an!",
+                "Hazırlık Durumu": "Fortschritt",
+                "Listeyi Sıfırla": "Liste zurücksetzen",
+                "Bavulunu Hazırla": "Koffer packen",
+                "Başlamak için": "Zum Start auf",
+                "butonuna tıklayın.": "drücken.",
+                "Seyahati Sil": "Reise löschen",
+                "Sil? (Onayla)": "Löschen? (Bestätigen)",
+                "Emin misiniz? (Tekrar Tıklayın)": "Sicher? (Noch einmal klicken)",
+                "Listeye yeni eşya ekle...": "Etwas hinzufügen...",
+                "Ekle": "Hinzufügen",
+                "Sil": "Löschen",
+                "Genel": "Allgemein",
+                "Kıyafet": "Kleidung",
+                "Kişisel Bakım": "Körperpflege",
+                "Elektronik": "Elektronik",
+                "Belgeler": "Dokumente",
+                "Bavulunuzu hazırlamaya başlamak için bir seyahat tipi seçin.": "Lege eine Reise an, dann erscheint hier deine Packliste.",
+                "Liste boş": "Die Liste ist leer",
+                "Bavul Hazır! İyi Yolculuklar.": "Koffer fertig! Gute Reise.",
+                "Genel Eklemeler": "Weitere Dinge",
+                "Kıyafetler (Günlük)": "Kleidung",
+                "İç Giyim & Çorap": "Unterwäsche & Socken",
+                "Belgeler & Önemli": "Dokumente & Wichtiges",
+                "Yaz & Plaj İhtiyaçları": "Sommer & Strand",
+                "Kış Aksesuarları": "Für den Winter",
+                "Yağmur İhtiyaçları": "Für den Regen",
+                "Diğer İhtiyaçlar": "Sonstiges",
+                "Kimlik / Ehliyet": "Ausweis / Führerschein",
+                "Cüzdan / Kredi Kartı / Nakit": "Geldbeutel / Karte / Bargeld",
+                "Ev/Araba Anahtarları": "Haus- und Autoschlüssel",
+                "Diş fırçası & Macunu": "Zahnbürste & Zahnpasta",
+                "Deodorant": "Deo",
+                "Şampuan/Duş Jeli": "Shampoo / Duschgel",
+                "Tarak/Fırça": "Kamm / Bürste",
+                "Telefon": "Handy",
+                "Şarj Aleti": "Ladegerät",
+                "Kulaklık": "Kopfhörer",
+                "Tişört/Atlet": "T-Shirt / Top",
+                "Tişört": "T-Shirt",
+                "Şort": "Kurze Hose",
+                "İnce Pijama": "Leichter Schlafanzug",
+                "Sandalet/Terlik": "Sandalen / Badeschuhe",
+                "Güneş Kremi": "Sonnencreme",
+                "Güneş Gözlüğü": "Sonnenbrille",
+                "Şapka": "Hut / Kappe",
+                "Mayo/Bikini": "Badesachen",
+                "Kazak/Polar": "Pullover / Fleecejacke",
+                "Kalın Mont/Kaban": "Warme Jacke / Mantel",
+                "Kalın Pantolon": "Warme Hose",
+                "Termal İçlik": "Thermounterwäsche",
+                "Kalın Pijama": "Warmer Schlafanzug",
+                "Bot": "Stiefel",
+                "Bere": "Mütze",
+                "Atkı/Boyunluk": "Schal",
+                "Kalın Eldiven": "Warme Handschuhe",
+                "Dudak Koruyucu": "Lippenpflege",
+                "Uzun kollu tişört/İnce Kazak": "Langarmshirt / dünner Pullover",
+                "Su geçirmez Ceket/Yağmurluk": "Regenjacke",
+                "Pantolon": "Hose",
+                "Yedek Ayakkabı": "Ersatzschuhe",
+                "Şemsiye": "Regenschirm",
+                "Yedek Çoraplar (Islanmaya karşı)": "Ersatzsocken (falls es nass wird)",
+                "Hırka/İnce Ceket (Kat kat giyinmek için)": "Strickjacke / leichte Jacke (für den Zwiebellook)",
+                "Rahat Ayakkabı": "Bequeme Schuhe",
+                "Küçük Şemsiye": "Kleiner Regenschirm",
+                "İç Çamaşırı": "Unterwäsche",
+                "Çorap": "Socken",
+            },
         };
         // For text with numbers or names in it. "$1" is copied, "{1}" is translated.
-        const PATTERNS = [
-            [/^(\d+) Gün$/, "$1 days"],
-            [/^(\d+) Günlük Plan$/, "Plan for $1 days"],
-            [/^(\d+) Günlük Sıcak Tatil$/, "$1 days in the sun"],
-            [/^(\d+) Günlük Soğuk Tatil$/, "$1 days in the cold"],
-            [/^(\d+) Günlük Yağmurlu Tatil$/, "$1 rainy days"],
-            [/^(\d+) Günlük Değişken Tatil$/, "$1 days, mixed weather"],
-            [/^(\d+)% Tamamlandı$/, "$1% done"],
-            [/^(\d+ \/ \d+) Eşya$/, "$1 items"],
-            [/^(\d+x) (.+)$/, "$1 {2}"],
-        ];
+        const PATTERNS = {
+            en: [
+                [/^(\d+) Gün$/, "$1 days"],
+                [/^(\d+) Günlük Plan$/, "Plan for $1 days"],
+                [/^(\d+) Günlük Sıcak Tatil$/, "$1 days in the sun"],
+                [/^(\d+) Günlük Soğuk Tatil$/, "$1 days in the cold"],
+                [/^(\d+) Günlük Yağmurlu Tatil$/, "$1 rainy days"],
+                [/^(\d+) Günlük Değişken Tatil$/, "$1 days, mixed weather"],
+                [/^(\d+)% Tamamlandı$/, "$1% done"],
+                [/^(\d+ \/ \d+) Eşya$/, "$1 items"],
+                [/^(\d+x) (.+)$/, "$1 {2}"],
+            ],
+            de: [
+                [/^(\d+) Gün$/, "$1 Tage"],
+                [/^(\d+) Günlük Plan$/, "Plan für $1 Tage"],
+                [/^(\d+) Günlük Sıcak Tatil$/, "$1 Tage Sonne"],
+                [/^(\d+) Günlük Soğuk Tatil$/, "$1 Tage Winter"],
+                [/^(\d+) Günlük Yağmurlu Tatil$/, "$1 Tage Regenwetter"],
+                [/^(\d+) Günlük Değişken Tatil$/, "$1 Tage wechselhaftes Wetter"],
+                [/^(\d+)% Tamamlandı$/, "$1 % fertig"],
+                [/^(\d+ \/ \d+) Eşya$/, "$1 Dinge"],
+                [/^(\d+x) (.+)$/, "$1 {2}"],
+            ],
+        };
         const sourceText = new WeakMap();
         const shownText = new WeakMap();
-        let uiLang = 'tr';
+        const ATTRIBUTES = ['placeholder', 'title', 'aria-label'];
+        const attributes = new WeakMap();
+        let uiLang = BASE_LANG;
 
         function translate(text) {
             const key = text.trim().replace(/\s+/g, ' ');
-            if (uiLang === 'tr' || !key) return text;
-            let result = TRANSLATIONS[key];
+            if (uiLang === BASE_LANG || !key) return text;
+            let result = TRANSLATIONS[uiLang][key];
             if (result === undefined) {
-                const rule = PATTERNS.find(([pattern]) => pattern.test(key));
+                const rule = PATTERNS[uiLang].find(([pattern]) => pattern.test(key));
                 if (!rule) return text;
                 const groups = key.match(rule[0]);
                 result = rule[1].replace(/\$(\d)/g, (_, n) => groups[n]).replace(/\{(\d)\}/g, (_, n) => translate(groups[n]));
@@ -892,11 +994,14 @@
         }
 
         function translateAttributes(element) {
-            for (const name of ['placeholder', 'title', 'aria-label']) {
-                if (!element.hasAttribute(name)) continue;
-                const source = `source-${name}`;
-                if (!element.hasAttribute(`data-${source}`)) element.setAttribute(`data-${source}`, element.getAttribute(name));
-                element.setAttribute(name, translate(element.getAttribute(`data-${source}`)));
+            const known = attributes.get(element) || {};
+            attributes.set(element, known);
+            for (const name of ATTRIBUTES) {
+                const current = element.getAttribute(name);
+                if (current === null) continue;
+                if (current !== known[name]?.shown) known[name] = { source: current };
+                known[name].shown = translate(known[name].source);
+                if (current !== known[name].shown) element.setAttribute(name, known[name].shown);
             }
         }
 
@@ -924,15 +1029,17 @@
         function initLanguage() {
             let saved = null;
             try { saved = localStorage.getItem(LANG_KEY); } catch (e) { /* storage blocked */ }
-            const browserIsTurkish = navigator.language.toLowerCase().startsWith('tr');
+            const known = [BASE_LANG, ...Object.keys(TRANSLATIONS)];
+            const browser = navigator.language.slice(0, 2).toLowerCase();
             document.querySelectorAll('.lang-switch button').forEach(button => {
                 button.addEventListener('click', () => setLanguage(button.dataset.lang));
             });
-            setLanguage(['tr', SECOND_LANG].includes(saved) ? saved : browserIsTurkish ? 'tr' : SECOND_LANG);
+            setLanguage([saved, browser, 'en'].find(lang => known.includes(lang)));
             new MutationObserver(changes => changes.forEach(change => {
                 if (change.type === 'characterData') translateText(change.target);
+                else if (change.type === 'attributes') translateAttributes(change.target);
                 else change.addedNodes.forEach(translateTree);
-            })).observe(document.body, { childList: true, characterData: true, subtree: true });
+            })).observe(document.body, { childList: true, characterData: true, subtree: true, attributeFilter: ATTRIBUTES });
         }
 
         // Start app

@@ -1,6 +1,6 @@
 # KolayBavul
 
-A packing assistant in Turkish and English. Choose the number of days and the weather, and it creates a list you can check off.
+A packing assistant in Turkish, English and German. Choose the number of days and the weather, and it creates a list you can check off.
 
 **Live demo:** https://kolaybavul.netlify.app
 
@@ -13,12 +13,12 @@ Packing is hardest at the start, when nothing is on the list yet. KolayBavul beg
 - Packing list based on trip length and weather. Clothes, underwear and socks are counted from the number of days.
 - Several trips side by side, each with its own progress
 - Own items in five categories
-- Turkish and English. The page starts in the language of the browser.
+- Turkish, English and German. The page starts in the language of the browser.
 - Trips and progress stay in the browser. No account, no server.
 
 ## How the translation works
 
-The Turkish text on the page is the key for the English text. Lists are stored once and translated when they are shown, so switching the language keeps every checked item.
+The Turkish text on the page is the key for the English and German text. Lists are stored once and translated when they are shown, so switching the language keeps every checked item.
 
 ## Limits
 
